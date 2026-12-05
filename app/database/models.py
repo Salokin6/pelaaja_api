@@ -25,3 +25,8 @@ class EventOut(EventBase, table=True):
     id: int | None = Field(default=None, primary_key=True)    #id määrittää uniikin avaimen jokaiselle tapahtumalle.
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc)) # timestsamp hakee päivämäärän automaattisesti. Lambda varmistaa, että se haetaan luontihetkellä.
     player_id: int = Field(foreign_key="playerout.id")      # player_id toimii avaimena, joka linkittää tapahtuman tiettyyn pelaajaan.
+
+
+class PlayerWithEvents(PlayerBase): # Vastausmalli yhden pelaajan hakua varten eli nimi, id ja tapahtumat.
+    id: int
+    events: list[EventOut]

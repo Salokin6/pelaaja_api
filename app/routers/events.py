@@ -8,12 +8,12 @@ router = APIRouter(tags=["events"]) # Tiedoston reitit ja selaimen näkymä.
 
 
 @router.get("/events", response_model=list[EventOut])
-def get_all_events(*, session: Session = Depends(get_session), type: str = ""): #Avaa ja sulkee tietokannan. type on käyttäjän kirjoittama arvo.
+def get_all_events(*, session: Session = Depends(get_session), type: str | None = None): #Avaa ja sulkee tietokannan. type on käyttäjän kirjoittama arvo.
     return events_crud.get_all_events(session, type)
 
 
 @router.get("/players/{player_id}/events", response_model=list[EventOut]) #Hakee datan suoraan, esim. /players/1/events.
-def get_events_by_id(*, session: Session = Depends(get_session), player_id: int, type: str = ""): 
+def get_events_by_id(*, session: Session = Depends(get_session), player_id: int, type: str | None = None): 
     return events_crud.get_events_by_id(session, player_id, type)
 
 

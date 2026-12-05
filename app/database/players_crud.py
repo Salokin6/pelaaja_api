@@ -1,6 +1,6 @@
 from fastapi import HTTPException, status
 from sqlmodel import Session, select
-from .models import PlayerIn, PlayerOut
+from .models import PlayerIn, PlayerOut, EventOut
 
 
 def get_all_players(session: Session):
@@ -22,4 +22,5 @@ def get_player_by_id(session: Session, player_id: int): #Hakee pelaajan idn peru
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Player with id {player_id} not found."
         )
-    return player
+    events = session.exec(select(EventOut).where(EventOut.player_id == player_id)).all() # Hakee kaikki tämän pelaajan tapahtumat listaksi.
+    return {"id": player.id, "name": player.name, "events": events} # Palauttaa pelaajan tiedot ja tapahtumat yhdessä.

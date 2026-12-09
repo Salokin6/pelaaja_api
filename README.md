@@ -28,7 +28,7 @@ pip install -r requirements.txt
 
 4. Käynnistä palvelin projektin juurikansiosta:
 ```
-uvicorn app.main:app --reload
+fastapi dev app/main.py
 ```
 
 API vastaa osoitteessa `http://127.0.0.1:8000` ja dokumentaatio löytyy osoitteesta `http://127.0.0.1:8000/docs`.

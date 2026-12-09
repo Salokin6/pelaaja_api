@@ -5,13 +5,13 @@ FastAPI- ja SQLModel-pohjainen rajapinta pelaajien ja pelitapahtumien hallintaan
 ## Asennus ja käynnistys
 
 1. Kloonaa repositorio ja siirry projektin juurikansioon:
-```bash
+```
 git clone https://github.com/Salokin6/pelaaja_api.git
 cd pelaaja_api
 ```
 
 2. Luo ja aktivoi virtuaaliympäristö:
-```bash
+```
 python -m venv .venv
 
 # Windows
@@ -22,12 +22,12 @@ source .venv/bin/activate
 ```
 
 3. Asenna riippuvuudet:
-```bash
+```
 pip install -r requirements.txt
 ```
 
 4. Käynnistä palvelin projektin juurikansiosta:
-```bash
+```
 uvicorn app.main:app --reload
 ```
 

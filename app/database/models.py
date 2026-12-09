@@ -9,11 +9,11 @@ class PlayerIn(PlayerBase): #Määrittelee sisään tulevan datan eli nimen.
     pass
 
 
-class PlayerOut(PlayerBase, table=True): #Luo itse tietokantataulun pelaajille. 
+class PlayerOut(PlayerBase, table=True): #Määrittelee pelaajien tietokantataulun. 
     id: int | None = Field(default=None, primary_key=True)
 
 class EventBase(SQLModel): #Luo yhteisen pohjan kaikille tapahtumille, eli tapahtuman tyypin ja kuvauksen.
-    type: str              # esim. "level started" ja tarkempi kuvaus, kuten "level 1" jne.
+    type: str              # esim. "level_started" ja tarkempi kuvaus, kuten "level 1" jne.
     detail: str
 
 

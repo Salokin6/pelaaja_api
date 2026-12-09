@@ -14,7 +14,7 @@ def get_all_events(session: Session, type: str | None = None):   #Mikäli käytt
     return session.exec(select(EventOut)).all()   # Jos tyyppiä ei anneta, haetaan ja palautetaan kaikki tapahtumat listana.
 
 
-def get_events_by_id(session: Session, player_id: int, type: str | None = None): #Pelaajien tarkistus eli hakee pelaajan.
+def get_events_by_id(session: Session, player_id: int, type: str | None = None): #Pelaajien tarkistus ja hakee pelaajan tapahtumat.
     player = session.get(PlayerOut, player_id)          # Jos pelaajaa ei ole, niin suoritus katkaistaan ja palautetaan 404-virhe. 
     if not player:                                                
         raise HTTPException(
@@ -29,7 +29,7 @@ def get_events_by_id(session: Session, player_id: int, type: str | None = None):
         return session.exec(  #Jos type on annettu ".where" rajaa tulokset sekä pelaajan että tapahtuman tyypin mukaan.
             select(EventOut).where(EventOut.player_id == player_id, EventOut.type == type)
         ).all()
-    return session.exec(select(EventOut).where(EventOut.player_id == player_id)).all() #Jos type jää tyhjäksi, niin palautetaan kaikki kyseisen pelaajan tapahtumat.
+    return session.exec(select(EventOut).where(EventOut.player_id == player_id)).all() #Jos typeä ei anneta, niin palautetaan kaikki kyseisen pelaajan tapahtumat.
 
 
 def create_new_event(session: Session, player_id: int, event_in: EventIn): #Varmistaa, että pelaaja löytyy tietokannasta, jotta tapahtumia ei voi luoda ilman pelaajaa.
@@ -43,7 +43,7 @@ def create_new_event(session: Session, player_id: int, event_in: EventIn): #Varm
             status_code=status.HTTP_400_BAD_REQUEST, detail=f"Unknown event type: {event_in.type}"
         )
     
-    event = EventOut.model_validate(event_in, update={"player_id": player_id}) # Yhdistää käyttäjän lähettämät tiedot eli "event_in" (type ja detail).
+    event = EventOut.model_validate(event_in, update={"player_id": player_id}) # Yhdistää käyttäjän lähettämät tiedot eli "event_in" (type ja detail) sekä player_id:n olioksi.
     session.add(event) # addaa tapahtuman odottamaan tallennusta.
     session.commit()    # Liittää tapahtuman tietokantaan.
     session.refresh(event) #Hakee tallennetun tiedon takaisin event muuttujaan.
